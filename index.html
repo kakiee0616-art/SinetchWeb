@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINETCH 🌈 - A Safe Space for LGBTQIA+ Understanding</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+        <div class="logo">
+            <h1>SINETCH <span class="rainbow">🌈</span></h1>
+            <p>A Safe Space in Understanding Discrimination and Challenges of the LGBTQIA+ Community</p>
+        </div>
+        <div class="header-controls">
+                <nav class="nav">
+                    <button class="nav-btn active" data-section="home"><i class="fas fa-home"></i> Home</button>
+                    <button class="nav-btn" data-section="journal"><i class="fas fa-book"></i> Journal</button>
+                    <button class="nav-btn" data-section="mood"><i class="fas fa-cloud-sun"></i> Mood Tracker</button>
+                    <button class="nav-btn" data-section="graph"><i class="fas fa-chart-line"></i> Mood Graph</button>
+                    <button class="nav-btn" data-section="assessment"><i class="fas fa-clipboard-check"></i> Assessment</button>
+                    <button class="nav-btn" data-section="resources"><i class="fas fa-book-open"></i> Resources</button>
+            </nav>
+            </div>
+        </div>
+        <div class="dark-mode-toggle-container">
+            <label class="theme-switch" for="theme-toggle">
+                <input type="checkbox" id="theme-toggle">
+                <span class="theme-slider">
+                    <span class="toggle-circle">
+                        <span class="theme-icon sun">☀️</span>
+                        <span class="theme-icon moon">🌙</span>
+                    </span>
+                </span>
+            </label>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="welcome-content">
+                <div class="hero">
+                    <div class="sinetch-meaning">
+                        <h2>SINETCH</h2>
+                        <h3>Speak Inclusively, Name Every Truth, Confront Hate</h3>
+            </div>
+
+                    <div class="mission-section">
+                        <h3>Mission</h3>
+                        <p>To establish a web-based platform that serves as a safe, supportive, and educational space dedicated to increasing awareness and enhancing understanding of the LGBTQIA+ community.</p>
+            </div>
+
+                    <div class="mission-pillars">
+                        <div class="pillar">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4>Education & Awareness</h4>
+                        <p>Introduce clear research-based information about LGBTQIA+ identities, issues, and rights to help users develop accurate knowledge and reduce misconceptions.</p>
+                    </div>
+                        <div class="pillar">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Safe Expression</h4>
+                        <p>Develop a digital journal or log where individuals can freely express their challenges and document their internal experiences and feelings.</p>
+                    </div>
+                        <div class="pillar">
+                            <i class="fas fa-balance-scale"></i>
+                            <h4>Legal Guidance</h4>
+                        <p>Provide guidance on navigating legal rights and protections available for LGBTQIA+ individuals.</p>
+                    </div>
+                </div>
+
+                    <div class="platform-features">
+                        <h3>Platform Features</h3>
+                <div class="features-grid">
+                            <div class="feature-item">
+                                <i class="fas fa-book"></i>
+                                <h4>Journal</h4>
+                                <p>Document your thoughts, experiences, and reflections in a private and secure digital journal designed to support emotional clarity and personal growth.</p>
+                            </div>
+                            
+                            <div class="feature-item">
+                                <i class="fas fa-cloud-sun"></i>
+                                <h4>Mood Tracker</h4>
+                        <p>Track your emotional well-being with our intuitive mood tracker. Visualize your journey with interactive graphs and insights.</p>
+                    </div>
+                            <div class="feature-item">
+                                <i class="fas fa-clipboard-list"></i>
+                                <h4>Self-Assessment</h4>
+                        <p>Take guided assessments and quizzes to better understand yourself, your identity, and your emotional state.</p>
+                    </div>
+                            <div class="feature-item">
+                                <i class="fas fa-book-open"></i>
+                                <h4>Resources</h4>
+                        <p>Access comprehensive information about LGBTQIA+ identities, rights, legal protections, and support services.</p>
+                    </div>
+                </div>
+            </div>
+
+                <div class="community-callout">
+                    <div class="callout-content">
+                        <h3>You Are Not Alone</h3>
+                        <p>Join our community and start your journey towards understanding, acceptance, and self-discovery in a safe and supportive environment.</p>
+                        <button class="btn-primary get-started-btn" onclick="switchSection('journal')">Get Started Today</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journal Section -->
+        <section id="journal" class="section">
+            <div class="journal-content">
+                <h2><i class="fas fa-book"></i> Personal Journal</h2>
+                <p class="section-intro">A private space for self-reflection and empathy building. Your experiences can inspire understanding and acceptance in others.</p>
+
+                <div class="journal-controls">
+                    <button class="btn-primary" id="new-entry-btn" data-tooltip="new-entry-btn"><i class="fas fa-plus"></i> New Entry</button>
+                </div>
+
+                <div class="entry-form" id="entry-form" style="display: none;">
+                    <h3>Write Your Thoughts</h3>
+                    <input type="text" id="entry-title" placeholder="Entry Title" class="entry-input">
+                    <textarea id="entry-content" placeholder="Share your experiences, thoughts, or reflections... How can your experiences inspire understanding and acceptance?" class="entry-textarea"></textarea>
+                    <div class="form-actions">
+                        <button class="btn-secondary" id="cancel-entry">Cancel</button>
+                        <button class="btn-primary" id="save-entry">Save Entry</button>
+                    </div>
+                </div>
+
+                <div class="entries-list" id="entries-list">
+                    <!-- Entries will be dynamically added here -->
+                </div>
+
+                <!-- Full Entry View Modal -->
+                <!-- <div id="full-entry-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close-button" onclick="closeFullEntryModal()">&times;</span>
+                        <h3 id="full-entry-title"></h3>
+                        <p id="full-entry-date"></p>
+                        <p id="full-entry-text"></p>
+                    </div>
+                </div> -->
+
+            </div>
+        </section>
+
+        <!-- Mood Tracker Section -->
+        <section id="mood" class="section">
+            <div class="mood-content">
+                <h2><i class="fas fa-cloud-sun"></i> Mood Tracker</h2>
+                <p class="section-intro">Log your daily moods and emotions. Multiple entries per day allowed. How do your emotions influence your choices and interactions?</p>
+
+                <div class="mood-logger">
+                    <h3>How are you feeling right now?</h3>
+                    <div class="mood-grid">
+                        <button class="mood-button" data-mood="joyful">
+                            <span class="mood-emoji">😄</span>
+                            <span>Joyful</span>
+                        </button>
+                        <button class="mood-button" data-mood="happy">
+                            <span class="mood-emoji">😊</span>
+                            <span>Happy</span>
+                        </button>
+                        <button class="mood-button" data-mood="content">
+                            <span class="mood-emoji">😐</span>
+                            <span>Content</span>
+                        </button>
+                        <button class="mood-button" data-mood="sad">
+                            <span class="mood-emoji">😢</span>
+                            <span>Sad</span>
+                        </button>
+                        <button class="mood-button" data-mood="anxious">
+                            <span class="mood-emoji">😰</span>
+                            <span>Anxious</span>
+                        </button>
+                        <button class="mood-button" data-mood="angry">
+                            <span class="mood-emoji">😠</span>
+                            <span>Angry</span>
+                        </button>
+                        <button class="mood-button" data-mood="excited">
+                            <span class="mood-emoji">🤩</span>
+                            <span>Excited</span>
+                        </button>
+                        <button class="mood-button" data-mood="calm">
+                            <span class="mood-emoji">😌</span>
+                            <span>Calm</span>
+                        </button>
+                    </div>
+                    <div class="mood-details">
+                        <input type="text" id="mood-note" placeholder="Add a note about your mood (optional)" class="mood-input">
+                        <button class="btn-primary" id="log-mood">Log Mood</button>
+                </div>
+            </div>
+
+                <div class="recent-moods" id="recent-moods">
+                <h3>Today's Moods</h3>
+                    <!-- Recent mood entries will be displayed here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Mood Graph Section -->
+        <section id="graph" class="section">
+            <div class="graph-content">
+                <h2><i class="fas fa-chart-line"></i> Mood Graph</h2>
+                <p class="section-intro">Visualize your emotional patterns and trends. What insights can you gain to improve your well-being?</p>
+
+            <div class="graph-controls">
+                    <select id="time-range">
+                        <option value="1">Today</option>
+                    <option value="7">Last 7 days</option>
+                    <option value="30">Last 30 days</option>
+                    <option value="90">Last 3 months</option>
+                </select>
+                    <button class="btn-secondary" id="refresh-graph"><i class="fas fa-sync"></i> Refresh</button>
+            </div>
+
+                <div class="graph-views">
+                    <div class="graph-view active" id="graph-view">
+            <div class="graph-container">
+                            <canvas id="mood-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insights-panel">
+                    <h3>Emotional Insights</h3>
+                    <div id="insights-content">
+                        <p>Log more moods to see patterns and insights about your emotional well-being.</p>
+            </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="section">
+            <div class="resources-content">
+                <h2><i class="fas fa-book-open"></i> Resources & Learning</h2>
+                <p class="section-intro">Access articles, videos, and guides about LGBTQIA+ issues. How can this knowledge help you become an ally?</p>
+
+            <div class="accordion-container">
+                <!-- Articles Section -->
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">📘</span>
+                        <span class="accordion-title">Articles</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-subsection">
+                            <h5>🏛️ National Resources</h5>
+                            <div class="article-category" id="national-article-links">
+
+                                <div class="article-card">
+                                    <a 
+                                        href="https://www.ohchr.org/en/sexual-orientation-and-gender-identity" 
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="resource-link"
+                                    >
+                                        <h3>
+                                            Main Sexual Orientation + Gender Identity Page
+                                            <i class="link-icon">🔗</i>
+                                        </h3>
+                                    </a>
+                                
+                                    <p>An overview of global human rights issues related to sexual orientation and gender identity.</p>
+                                </div>                                
+                                                          
+                                <div class="article-card">
+                                    <a href="https://www.amnesty.org/en/what-we-do/discrimination/lgbti-rights/" target="_blank" class="resource-link">
+                                        <h3>
+                                            LGBTI RIGHTS
+                                            <i class='link-icon'>🔗</i>
+                                        </h3>
+                                    </a>
+                                    <p>An advocacy overview of discrimination against LGBTI people worldwide.</p>
+                                </div>
+
+                                <div class="article-card">
+                                    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4144327/" target="_blank" class="resource-link">
+                                        <h3>
+                                            Discrimination and Mental Health Among LGB Adults
+                                            <i class='link-icon'>🔗</i>
+                                        </h3>
+                                    </a>
+                                    <p>A scientific research study on mental health impacts of discrimination.</p>
+                                </div>
+
+                                <div class="article-card">
+                                    <a href="https://williamsinstitute.law.ucla.edu/publications/lgbt-workplace-discrimination/" target="_blank" class="resource-link">
+                                        <h3>
+                                            LGBTQ People’s Experiences of Workplace Discrimination
+                                            <i class='link-icon'>🔗</i>
+                                        </h3>
+                                    </a>
+                                    <p>A report on workplace inequality and harassment against LGBTQ employees.</p>
+                                </div>
+
+                                <div class="article-card">
+                                    <a href="https://www.aclu.org/news/lgbtq-rights/its-always-been-about-discrimination-lgbt-people" target="_blank" class="resource-link">
+                                        <h3>
+                                            Fight for LGBTQ+ Rights
+                                            <i class='link-icon'>🔗</i>
+                                        </h3>
+                                    </a>
+                                    <p>A reflection on the ongoing legal and social fight for LGBTQ+ rights.</p>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="accordion-subsection">
+                            <h5>🇵🇭 Local Philippines Resources</h5>
+                            <div class="article-category" id="local-article-links">
+
+                                <div class="article-card">
+                                    <a href="https://outrightinternational.org/our-work/asia/philippines" target="_blank" class="resource-link">
+                                        <h3>
+                                            PHILIPPINES | LGBTQIA+
+                                            <i class='link-icon'>🔗</i>
+                                        </h3>
+                                    </a>
+                                    <p>A comprehensive profile of LGBTQIA+ issues and advocacy in the Philippines.</p>
+                                </div>
+
+                                <div class="article-card">
+                                    <a href="https://www.abs-cbn.com/news/nation/2025/12/1/chr-probes-anti-gay-lesbian-policy-in-maguindanao-del-sur-1400" target="_blank" class="resource-link">
+                                        <h3>
+                                            CHR probes anti-gay, lesbian policy in Maguindanao del Sur
+                                            <i class='link-icon'>🔗</i>
+                                        </h3>
+                                    </a>
+                                    <p>A news report covering discriminatory local policies affecting LGBTQ individuals.</p>
+                                </div>
+
+                                <div class="article-card">
+                                    <a href="https://www.thetrevorproject.org/survey-international/assets/static/2024_Philippines_National_Survey_EN.pdf" target="_blank" class="resource-link">
+                                        <h3>
+                                            2024 PH National Mental Health Survey of LGBTQ+ Young People
+                                            <i class='link-icon'>🔗</i>
+                                        </h3>
+                                    </a>
+                                    <p>Survey data on the mental health experiences of LGBTQ youth in the Philippines.</p>
+                                </div>
+
+                                <div class="article-card">
+                                    <a href="https://outrightinternational.org/sites/default/files/2022-10/Violence-against-lbt-people-Philippines.pdf" target="_blank" class="resource-link">
+                                        <h3>
+                                            Violence against Lesbians, Bisexual Women, and Trans People in the Philippines
+                                            <i class='link-icon'>🔗</i>
+                                        </h3>
+                                    </a>
+                                    <p>An in-depth study on gender-based violence targeting LBT individuals.</p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Identities Section -->
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">🏳️‍🌈</span>
+                        <span class="accordion-title">Identities</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                            <div class="identity-item">
+                        <h5>🏳️‍🌈 Lesbian</h5>
+                        <p>A woman or non-binary person attracted mainly to other women.</p>
+                    </div>
+
+                            <div class="identity-item">
+                        <h5>🏳️‍🌈 Gay</h5>
+                        <p>A person attracted primarily to people of the same gender. It's often used for men attracted to men, but can be a general term for non-straight people.</p>
+                    </div>
+
+                            <div class="identity-item">
+                        <h5>🏳️‍🌈 Bisexual</h5>
+                        <p>A person who is attracted to people of more than one gender. This attraction doesn't have to be equal for all genders.</p>
+                    </div>
+
+                            <div class="identity-item">
+                        <h5>🏳️‍🌈 Transgender (Trans)</h5>
+                                <p>An umbrella term for people whose gender identity is different from the sex they were given at birth (male or female). This includes:</p>
+                                <ul>
+                                    <li><strong>Transgender Man:</strong> A person assigned female at birth who identifies as a man.</li>
+                                    <li><strong>Transgender Woman:</strong> A person assigned male at birth who identifies as a woman.</li>
+                                    <li><strong>Cisgender:</strong> A person whose gender identity does align with the sex they were assigned at birth.</li>
+                                </ul>
+                    </div>
+
+                            <div class="identity-item">
+                        <h5>🏳️‍🌈 Queer or Questioning</h5>
+                                <ul>
+                                    <li><strong>Queer:</strong> An umbrella term used by some people within the community to describe themselves as not straight or not cisgender. Historically used as a slur, it has been reclaimed by many, but remains offensive to others.</li>
+                                    <li><strong>Questioning:</strong> An individual who is exploring or discovering their sexual orientation, romantic orientation, or gender identity.</li>
+                                </ul>
+                    </div>
+
+                            <div class="identity-item">
+                        <h5>🏳️‍🌈 Intersex</h5>
+                                <p>An umbrella term for people born with variations in sex characteristics, including chromosomes, hormones, or anatomy, that do not fit the typical definitions of male or female. Intersex is about sex characteristics, not gender identity or sexual orientation.</p>
+                    </div>
+
+                            <div class="identity-item">
+                        <h5>🏳️‍🌈 Asexual (Ace), Aromantic (Aro), or Agender</h5>
+                                <ul>
+                                    <li><strong>Asexual:</strong> A person who experiences little to no sexual attraction to others.</li>
+                                    <li><strong>Aromantic:</strong> A person who experiences little or no romantic attraction to others.</li>
+                                    <li><strong>Agender:</strong> A person who does not identify with any gender.</li>
+                                </ul>
+                    </div>
+
+                            <div class="identity-item">
+                                <h5>🏳️‍🌈 + (Plus)</h5>
+                                <p>The plus sign signifies the many other identities that are not explicitly named in the acronym, but still fall under the community umbrella. These include:</p>
+                                <ul>
+                                    <li>Pansexual: Attraction to people regardless of their gender identity.</li>
+                                    <li>Non-binary: A person whose gender identity is neither exclusively man nor woman (or is outside the gender binary).</li>
+                                    <li>Genderfluid: A person whose gender identity and/or expression changes over time.</li>
+                                    <li>Two-Spirit: An umbrella term used by some Indigenous North American people to describe individuals who possess both male and female spirits. This term is specific to Indigenous cultures and should not be used by non-Indigenous people.</li>
+                                </ul>
+                    </div>
+
+                            <div class="identity-item">
+                        <h5>Inclusive Language</h5>
+                                <p>Respecting a person's identity means using their preferred language. Key language points include:</p>
+                                <ul>
+                                    <li><strong>Pronouns:</strong> Use the pronouns a person identifies with (e.g., she/her, he/him, they/them, or neopronouns like ze/hir).</li>
+                                    <li><strong>Terminology:</strong> Use the specific terms an individual uses to describe themselves (e.g., if someone says they are pansexual, use pansexual, even though it may be covered by the 'B' or '+').</li>
+                                    <li><strong>Adjectives, Not Nouns:</strong> The terms are generally used as adjectives describing a person or community (e.g., "A gay man," "The queer community"), rather than as singular nouns (e.g., avoid saying "He is a gay").</li>
+                                </ul>
+                    </div>
+                </div>
+
+                        <div class="guide-section" id="issues-section">
+                            <div class="issue-item">
+                                <h5>Common Issues & Challenges</h5>
+                                <ul>
+                                    <li><strong>Intersectional Discrimination:</strong> Individuals belonging to multiple marginalized groups (e.g., LGBTQIA+ people of color, transgender/nonbinary individuals, or those with disabilities) face significantly higher rates of discrimination compared to other members of the community.</li>
+                                    <li><strong>Overt Harassment and Violence:</strong> This includes a range of severe actions, such as name-calling, bullying, harassment, and physical attacks. Verbal, sexual, and physical harassment are also reported in settings like the workplace.</li>
+                                    <li><strong>Workplace Discrimination:</strong> LGBTQ+ employees face being fired, not hired, or denied promotions due to their identity. This forces many to engage in "covering" behaviors (hiding their identity or changing their appearance) to avoid harassment.</li>
+                                    <li><strong>Healthcare Access Issues:</strong> Many LGBTQ+ adults, especially transgender adults, avoid necessary health care due to anticipated disrespect or discrimination from providers.</li>
+                                    <li><strong>Criminalization of Same-Sex Relations:</strong> At least 64 countries globally still have laws that criminalize consensual same-sex relations, leading to risks of arrest, blackmail, and severe punishment, including the death penalty in some nations.</li>
+                                    <li><strong>Lack of National Legal Protection:</strong> Despite being viewed as tolerant, the Philippines lacks a comprehensive national law, as the SOGIE Equality Bill has been stalled in Congress for decades.</li>
+                                    <li><strong>Local Policy Abuse:</strong> Some local officials have enforced illegal anti-gay policies (e.g., compelling same-sex couples to separate), prompting official investigations.</li>
+                                    <li><strong>Mental Health Crisis:</strong> Discrimination contributes to a severe mental health crisis, with a 2024 national survey reporting that 75% of LGBTQ+ young people have seriously considered suicide.</li>
+                                    <li><strong>Discrimination in Education:</strong> LGBT students face widespread harassment in schools, along with discriminatory policies regarding gendered uniforms and hair length.</li>
+                                    <li><strong>Legal Identity and Violence:</strong> Transgender individuals face significant barriers to legal gender recognition. Additionally, violence against LBT people (lesbian, bisexual women, and trans people) is pervasive, often taking the form of emotional abuse by family members and sexual harassment in public spaces.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="guide-section" id="rights-section">
+                            <div class="rights-category">
+                                <h5>Legal Rights & Protections</h5>
+
+                                <div class="rights-law">
+                                    <h6>National Law</h6>
+                                    <ul>
+                                        <li><strong>Anti-Bullying Law (2013)</strong> - The law's implementing rules and regulations explicitly include sexual orientation and gender identity as prohibited grounds for bullying and harassment in schools.</li>
+                                        <li><strong>Safe Spaces Act (RA 11313)</strong> - This law prohibits gender-based sexual harassment in public spaces, workplaces, schools, and online platforms. Crucially, the law's protections are designed to cover individuals regardless of their SOGIE (Sexual Orientation, Gender Identity, or Expression).</li>
+                                    </ul>
+                    </div>
+
+                                <div class="rights-policy">
+                                    <h6>National Policy</h6>
+                                    <ul>
+                                        <li><strong>Military Service</strong> - Gay, lesbian, bisexual, and transgender people have been allowed to serve openly in the military since 2009.</li>
+                                        <li><strong>Financial/Insurance Rights</strong> - The Insurance Commission has issued a legal opinion allowing LGBTQ+ individuals to designate their partners as beneficiaries in their insurance plans.</li>
+                                    </ul>
+                    </div>
+
+                                <div class="rights-local">
+                                    <h6>Local Government Protection (PHILIPPINES)</h6>
+                                    <ul>
+                                        <li><strong>Local Anti-Discrimination Ordinances (ADOs)</strong> - Numerous cities and provinces, including Quezon City, Manila, Cebu City, Davao City, Iloilo City, and Marikina City, have successfully passed local ADOs.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                    </div>
+
+                        <div class="guide-section" id="support-section">
+                            <div class="support-item">
+                                <h5>📞 Crisis Hotlines</h5>
+
+                                <div class="crisis-service">
+                                    <h6>International LGBTQ+ Crisis Services (Accessible Globally)</h6>
+
+                                    <div class="support-org">
+                                        <h6>The Trevor Project</h6>
+                                        <p><strong>Focus:</strong> Suicide prevention and crisis intervention for LGBTQIA+ young people (ages 13-24).</p>
+                                        <p><strong>Contact Information:</strong></p>
+                                        <ul>
+                                            <li>Call: 1-866-488-7386</li>
+                                            <li>Text: START to 678-678 (Texting may incur international charges)</li>
+                                        </ul>
+                                        <p><strong>Accessibility:</strong> Offers 24/7 support via call and text/chat. Chat (via their website) is often the most accessible option outside North America.</p>
+                                        <a href="https://www.thetrevorproject.org/get-help/" target="_blank" class="resource-link">Get Help Now <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                    <div class="support-org">
+                                        <h6>Trans Lifeline</h6>
+                                        <p><strong>Focus:</strong> Peer support phone service run by trans people for trans and questioning people.</p>
+                                        <p><strong>Contact Information:</strong> 1-877-565-8860 (US/Canada numbers)</p>
+                                        <p><strong>Accessibility:</strong> Primarily telephone-based. International callers should check their current phone service rates.</p>
+                                        <a href="https://translifeline.org/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                    <div class="support-org">
+                                        <h6>Crisis Text Line</h6>
+                                        <p><strong>Focus:</strong> Free, confidential support via text message.</p>
+                                        <p><strong>Contact Information:</strong> Text HOME to 741741 (US/Canada/UK)</p>
+                                        <p><strong>Accessibility:</strong> While the main US number is text-based, they may support international chats through their website or WhatsApp.</p>
+                                        <a href="https://www.crisistextline.org/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                                    </div>
+                    </div>
+
+                                <div class="crisis-service">
+                                    <h6>NATIONAL/LOCAL (PHILIPPINES) HOTLINES</h6>
+
+                                    <div class="support-org">
+                                        <h6>National Center for Mental Health (NCMH)</h6>
+                                        <p><strong>Focus:</strong> National mental health and suicide prevention line.</p>
+                                        <p><strong>Contact Information:</strong></p>
+                                        <ul>
+                                            <li>1553 (Luzon-wide, toll-free)</li>
+                                            <li>0917-899-8727 (Globe/TM)</li>
+                                            <li>0966-351-4510 (TM/Smart/TNT)</li>
+                                        </ul>
+                                        <p><strong>Accessibility:</strong> 24/7</p>
+                                        <a href="https://ncmh.gov.ph/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                    <div class="support-org">
+                                        <h6>In Touch Community Services</h6>
+                                        <p><strong>Focus:</strong> Provides emotional crisis support and counseling referral.</p>
+                                        <p><strong>Contact Information:</strong></p>
+                                        <ul>
+                                            <li>+63 2 8893 7603 (Landline)</li>
+                                            <li>0917-800-1123 (Globe)</li>
+                                            <li>0922-893-8944 (Sun)</li>
+                                        </ul>
+                                        <p><strong>Accessibility:</strong> 24/7 Crisis Line</p>
+                                        <a href="https://www.intouch.org.ph/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                    <div class="support-org">
+                                        <h6>LoveYourself PH</h6>
+                                        <p><strong>Focus:</strong> LGBTQ+-affirming health services, including mental health support.</p>
+                                        <p><strong>Contact Information:</strong> Often provides services by appointment or referral, not always a 24/7 crisis line. Check their social media for current contact methods for assistance.</p>
+                                        <p><strong>Accessibility:</strong> Varies by service/program.</p>
+                                        <a href="https://loveyourself.ph/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                                    </div>
+
+                                    <div class="support-org">
+                                        <h6>Tawag Paglaum - Centro Bisaya</h6>
+                                        <p><strong>Focus:</strong> Visayas-based helpline for emotional and suicidal struggle.</p>
+                                        <p><strong>Contact Information:</strong> 0966-467-9626</p>
+                                        <p><strong>Accessibility:</strong> 24/7</p>
+                                        <a href="https://www.facebook.com/TawagPaglaum/" target="_blank" class="resource-link">Visit Facebook Page <i class="fas fa-external-link-alt"></i></a>
+                                    </div>
+                                </div>
+                    </div>
+                </div>
+
+                </div>
+
+                <!-- Videos Section -->
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">🎥</span>
+                        <span class="accordion-title">Videos</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="video-category">
+
+                            <h4>🎬 Short Films</h4>
+
+                            <div class="video-card">
+                                <a href="https://www.youtube.com/watch?v=C2Poo-E2fDY" target="_blank" class="resource-link">
+                                    <h3>
+                                        Be PROUD. Be YOU.
+                                        <i class='link-icon'>🔗</i>
+                                    </h3>
+                                </a>
+                                <p>An empowering short film encouraging LGBTQ+ identity and pride.</p>
+                            </div>
+
+                            <div class="video-card">
+                                <a href="https://youtu.be/pudMtbaRP-I?si=vCM-KyRSXl7e7RYA" target="_blank" class="resource-link">
+                                    <h3>
+                                        LGBTQ Discrimination PSA
+                                        <i class='link-icon'>🔗</i>
+                                    </h3>
+                                </a>
+                                <p>A public service announcement about LGBTQ discrimination.</p>
+                            </div>
+
+                            <div class="video-card">
+                                <a href="https://youtu.be/Cof8dDXvu54?si=vCM-KyRSXl7e7RYA" target="_blank" class="resource-link">
+                                    <h3>
+                                        DISKRIMINASYON Short Film | Cinematik Serye
+                                        <i class='link-icon'>🔗</i>
+                                    </h3>
+                                </a>
+                                <p>A Filipino short film highlighting real stories of LGBTQ discrimination.</p>
+                            </div>
+
+                            <div class="video-card">
+                                <a href="https://youtu.be/a_X2jw8gz7E?si=nAjVGm6N2YdVBz-N" target="_blank" class="resource-link">
+                                    <h3>
+                                        Karahasan na Naranasan ng Lalaki, Babae at LGBTQ
+                                        <i class='link-icon'>🔗</i>
+                                    </h3>
+                                </a>
+                                <p>A look into violence experienced by men, women, and LGBTQ individuals.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="video-category">
+
+                            <h4>📰 News & Knowledge</h4>
+
+                            <div class="video-card">
+                                <a href="https://youtu.be/Q4BmInioGlg?si=AFGcJjE_A8uHKDpq" target="_blank" class="resource-link">
+                                    <h3>
+                                        LGBTQ Discrimination In Housing: Love Isn’t Enough (Zillow)
+                                        <i class='link-icon'>🔗</i>
+                                    </h3>
+                                </a>
+                                <p>A report explaining housing discrimination experienced by LGBTQ couples.</p>
+                            </div>
+
+                            <div class="video-card">
+                                <a href="https://youtu.be/fmr7JdkI7DY?si=DY-OI4W9IoNNmxQu" target="_blank" class="resource-link">
+                                    <h3>
+                                        #MessageBackHome: Stop LGBT discrimination
+                                        <i class='link-icon'>🔗</i>
+                                    </h3>
+                                </a>
+                                <p>A campaign spreading awareness of family-based LGBTQ discrimination.</p>
+                            </div>
+
+                            <div class="video-card">
+                                <a href="https://youtu.be/RjX-KBPmgg4?si=fTXO8GDjKOeKLXpt" target="_blank" class="resource-link">
+                                    <h3>
+                                        Why “Born This Way” Doesn’t Advance LGBT Equality — Dr. Lisa Diamond
+                                        <i class='link-icon'>🔗</i>
+                                    </h3>
+                                </a>
+                                <p>A scientific view challenging common arguments for LGBTQ rights.</p>
+                            </div>
+
+                            <div class="video-card">
+                                <a href="https://youtu.be/5d667Bb_iYA?si=SBZXEdd7Qs2e4Yrr" target="_blank" class="resource-link">
+                                    <h3>
+                                        LGBT Discrimination — Last Week Tonight (HBO)
+                                        <i class='link-icon'>🔗</i>
+                                    </h3>
+                                </a>
+                                <p>John Oliver explains systemic LGBTQ discrimination in the U.S.</p>
+                            </div>
+
+                            <div class="video-card">
+                                <a href="https://youtu.be/nIvLuaNoQzk?si=PoYyPqL3pPVFefIi" target="_blank" class="resource-link">
+                                    <h3>
+                                        World Bank’s Kim Speaks Out Against LGBTI Discrimination
+                                        <i class='link-icon'>🔗</i>
+                                    </h3>
+                                </a>
+                                <p>A global leader talks about the economic impact of anti-LGBTQ discrimination.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Issues Section -->
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">⚠️</span>
+                        <span class="accordion-title">Issues</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="issues-list">
+                            <div class="issue-item">
+                                <h5>Common Issues & Challenges</h5>
+                                <ul>
+                                    <li><strong>Intersectional Discrimination:</strong> Individuals belonging to multiple marginalized groups (e.g., LGBTQIA+ people of color, transgender/nonbinary individuals, or those with disabilities) face significantly higher rates of discrimination compared to other members of the community.</li>
+                                    <li><strong>Overt Harassment and Violence:</strong> This includes a range of severe actions, such as name-calling, bullying, harassment, and physical attacks. Verbal, sexual, and physical harassment are also reported in settings like the workplace.</li>
+                                    <li><strong>Workplace Discrimination:</strong> LGBTQ+ employees face being fired, not hired, or denied promotions due to their identity. This forces many to engage in "covering" behaviors (hiding their identity or changing their appearance) to avoid harassment.</li>
+                                    <li><strong>Healthcare Access Issues:</strong> Many LGBTQ+ adults, especially transgender adults, avoid necessary health care due to anticipated disrespect or discrimination from providers.</li>
+                                    <li><strong>Criminalization of Same-Sex Relations:</strong> At least 64 countries globally still have laws that criminalize consensual same-sex relations, leading to risks of arrest, blackmail, and severe punishment, including the death penalty in some nations.</li>
+                                    <li><strong>Lack of National Legal Protection:</strong> Despite being viewed as tolerant, the Philippines lacks a comprehensive national law, as the SOGIE Equality Bill has been stalled in Congress for decades.</li>
+                                    <li><strong>Local Policy Abuse:</strong> Some local officials have enforced illegal anti-gay policies (e.g., compelling same-sex couples to separate), prompting official investigations.</li>
+                                    <li><strong>Mental Health Crisis:</strong> Discrimination contributes to a severe mental health crisis, with a 2024 national survey reporting that 75% of LGBTQ+ young people have seriously considered suicide.</li>
+                                    <li><strong>Discrimination in Education:</strong> LGBT students face widespread harassment in schools, along with discriminatory policies regarding gendered uniforms and hair length.</li>
+                                    <li><strong>Legal Identity and Violence:</strong> Transgender individuals face significant barriers to legal gender recognition. Additionally, violence against LBT people (lesbian, bisexual women, and trans people) is pervasive, often taking the form of emotional abuse by family members and sexual harassment in public spaces.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rights Section -->
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">⚖️</span>
+                        <span class="accordion-title">Rights</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="rights-section">
+                            <h5>Legal Rights & Protections</h5>
+
+                            <div class="rights-law">
+                                <h6>National Law</h6>
+                                <ul>
+                                    <li><strong>Anti-Bullying Law (2013)</strong> - The law's implementing rules and regulations explicitly include sexual orientation and gender identity as prohibited grounds for bullying and harassment in schools.</li>
+                                    <li><strong>Safe Spaces Act (RA 11313)</strong> - This law prohibits gender-based sexual harassment in public spaces, workplaces, schools, and online platforms. Crucially, the law's protections are designed to cover individuals regardless of their SOGIE (Sexual Orientation, Gender Identity, or Expression).</li>
+                                </ul>
+                            </div>
+
+                            <div class="rights-policy">
+                                <h6>National Policy</h6>
+                                <ul>
+                                    <li><strong>Military Service</strong> - Gay, lesbian, bisexual, and transgender people have been allowed to serve openly in the military since 2009.</li>
+                                    <li><strong>Financial/Insurance Rights</strong> - The Insurance Commission has issued a legal opinion allowing LGBTQ+ individuals to designate their partners as beneficiaries in their insurance plans.</li>
+                                </ul>
+                            </div>
+
+                            <div class="rights-local">
+                                <h6>Local Government Protection (PHILIPPINES)</h6>
+                                <ul>
+                                    <li><strong>Local Anti-Discrimination Ordinances (ADOs)</strong> - Numerous cities and provinces, including Quezon City, Manila, Cebu City, Davao City, Iloilo City, and Marikina City, have successfully passed local ADOs.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Section -->
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">📞</span>
+                        <span class="accordion-title">Support</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="support-item">
+                            <h5>📞 Crisis Hotlines</h5>
+
+                            <div class="hotline-entry">
+                                <h6>The Trevor Project</h6>
+                                <p><strong>Focus:</strong> Suicide prevention and crisis intervention for LGBTQIA+ young people (ages 13-24).</p>
+                                <p><strong>Contact Information:</strong></p>
+                                <ul>
+                                    <li>Call: 1-866-488-7386</li>
+                                    <li>Text: START to 678-678 (Texting may incur international charges)</li>
+                                </ul>
+                                <p><strong>Accessibility:</strong> Offers 24/7 support via call and text/chat. Chat (via their website) is often the most accessible option outside North America.</p>
+                                <a href="https://www.thetrevorproject.org/get-help/" target="_blank" class="resource-link">Get Help Now <i class="fas fa-external-link-alt"></i></a>
+                            </div>
+
+                            <hr class="support-separator">
+
+                            <div class="hotline-entry">
+                                <h6>Trans Lifeline</h6>
+                                <p><strong>Focus:</strong> Peer support phone service run by trans people for trans and questioning people.</p>
+                                <p><strong>Contact Information:</strong> 1-877-565-8860 (US/Canada numbers)</p>
+                                <p><strong>Accessibility:</strong> Primarily telephone-based. International callers should check their current phone service rates.</p>
+                                <a href="https://translifeline.org/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                            </div>
+
+                            <hr class="support-separator">
+
+                            <div class="hotline-entry">
+                                <h6>Crisis Text Line</h6>
+                                <p><strong>Focus:</strong> Free, confidential support via text message.</p>
+                                <p><strong>Contact Information:</strong> Text HOME to 741741 (US/Canada/UK)</p>
+                                <p><strong>Accessibility:</strong> While the main US number is text-based, they may support international chats through their website or WhatsApp.</p>
+                                <a href="https://www.crisistextline.org/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                            </div>
+
+                            <hr class="support-separator">
+
+                            <div class="hotline-entry">
+                                <h6>National Center for Mental Health (NCMH)</h6>
+                                <p><strong>Focus:</strong> National mental health and suicide prevention line.</p>
+                                <p><strong>Contact Information:</strong></p>
+                                <ul>
+                                    <li>1553 (Luzon-wide, toll-free)</li>
+                                    <li>0917-899-8727 (Globe/TM)</li>
+                                    <li>0966-351-4510 (TM/Smart/TNT)</li>
+                                </ul>
+                                <p><strong>Accessibility:</strong> 24/7</p>
+                                <a href="https://ncmh.gov.ph/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                            </div>
+
+                            <hr class="support-separator">
+
+                            <div class="hotline-entry">
+                                <h6>In Touch Community Services</h6>
+                                <p><strong>Focus:</strong> Provides emotional crisis support and counseling referral.</p>
+                                <p><strong>Contact Information:</strong></p>
+                                <ul>
+                                    <li>+63 2 8893 7603 (Landline)</li>
+                                    <li>0917-800-1123 (Globe)</li>
+                                    <li>0922-893-8944 (Sun)</li>
+                                </ul>
+                                <p><strong>Accessibility:</strong> 24/7 Crisis Line</p>
+                                <a href="https://www.intouch.org.ph/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                            </div>
+
+                            <hr class="support-separator">
+
+                            <div class="hotline-entry">
+                                <h6>LoveYourself PH</h6>
+                                <p><strong>Focus:</strong> LGBTQ+-affirming health services, including mental health support.</p>
+                                <p><strong>Contact Information:</strong> Often provides services by appointment or referral, not always a 24/7 crisis line. Check their social media for current contact methods for assistance.</p>
+                                <p><strong>Accessibility:</strong> Varies by service/program.</p>
+                                <a href="https://loveyourself.ph/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                            </div>
+
+                            <hr class="support-separator">
+
+                            <div class="hotline-entry">
+                                <h6>Tawag Paglaum - Centro Bisaya</h6>
+                                <p><strong>Focus:</strong> Visayas-based helpline for emotional and suicidal struggle.</p>
+                                <p><strong>Contact Information:</strong> 0966-467-9626</p>
+                                <p><strong>Accessibility:</strong> 24/7</p>
+                                <a href="https://www.facebook.com/TawagPaglaum/" target="_blank" class="resource-link">Visit Facebook Page <i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Organizations Section -->
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">🏢</span>
+                        <span class="accordion-title">Organizations</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-subsection">
+                            <h5>🌍 International and Global Resources (Advocacy, Human Rights, and Crisis Support)</h5>
+                            <div class="org-list">
+                                <div class="org-item">
+                                    <h6>ILGA World (International Lesbian, Gay, Bisexual, Trans and Intersex Association)</h6>
+                                    <p><strong>Focus:</strong> The largest global federation campaigning for the human rights of LGBTQIA+ people, covering advocacy, research, and data publication (like the "State-Sponsored Homophobia" report).</p>
+                                    <a href="https://ilga.org/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                <div class="org-item">
+                                    <h6>OutRight Action International</h6>
+                                    <p><strong>Focus:</strong> Works year-round in partnership with local activists to advance the human rights of LGBTQIA+ people everywhere, especially in countries where laws are restrictive.</p>
+                                    <a href="https://outrightinternational.org/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                <div class="org-item">
+                                    <h6>Rainbow Railroad</h6>
+                                    <p><strong>Focus:</strong> A vital resource that provides emergency relocation assistance to LGBTQIA+ individuals facing state-sponsored violence and persecution in their home countries, helping them find safe haven.</p>
+                                    <a href="https://rainbowrailroad.org/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                <div class="org-item">
+                                    <h6>The Trevor Project</h6>
+                                    <p><strong>Focus:</strong> While originating in the US, it is the world's largest suicide prevention and crisis intervention organization for LGBTQIA+ young people, offering global resources and conducting essential mental health research (like the survey mentioned in the search results that covered the Philippines).</p>
+                                    <a href="https://www.thetrevorproject.org/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                <div class="org-item">
+                                    <h6>Amnesty International</h6>
+                                    <p><strong>Focus:</strong> A mainstream human rights organization that actively campaigns, researches, and sets standards for the protection of SOGIESC (Sexual Orientation, Gender Identity, Expression, and Sex Characteristics) rights internationally.</p>
+                                    <a href="https://www.amnesty.org/en/what-we-do/discrimination/lgbti-rights/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                <div class="org-item">
+                                    <h6>UN Human Rights Office (OHCHR)</h6>
+                                    <p><strong>Focus:</strong> The UN's primary human rights agency that leverages global legal frameworks to protect and promote SOGIESC rights worldwide.</p>
+                                    <a href="https://www.ohchr.org/en/sexual-orientation-and-gender-identity" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                                </div>
+                            </div>
+                    </div>
+
+                        <div class="accordion-subsection">
+                            <h5>🇵🇭 Philippines and Regional Resources (Local Advocacy, Health, and Community)</h5>
+                            <div class="org-list">
+                                <div class="org-item">
+                                    <h6>ASEAN SOGIE Caucus (ASC)</h6>
+                                    <p><strong>Focus:</strong> Although regional (Southeast Asia), this organization is based in Quezon City, Philippines. It serves as a resource and network to collectively advocate for the human rights of LGBTIQ+ and gender-diverse persons across Southeast Asia, including extensive research on local issues.</p>
+                                    <a href="https://aseansogiecaucus.org/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                <div class="org-item">
+                                    <h6>Metro Manila Pride (MMPride)</h6>
+                                    <p><strong>Focus:</strong> Primarily organizes the annual Pride March, the largest demonstration for LGBTQIA+ rights in the country. They also focus on community building, visibility, and promoting public discourse.</p>
+                                    <a href="https://metromanilapride.com/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                <div class="org-item">
+                                    <h6>Rainbow Rights Philippines (R-Rights)</h6>
+                                    <p><strong>Focus:</strong> A key legal and policy advocacy group that works to promote and protect the rights of the community, often involved in lobbying for the stalled SOGIE Equality Bill and challenging discriminatory policies.</p>
+                                    <a href="https://rainbowrights.ph/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                <div class="org-item">
+                                    <h6>LoveYourself Foundation</h6>
+                                    <p><strong>Focus:</strong> A prominent community-led organization specializing in health and wellness services, particularly providing free HIV testing, counseling, and treatment linkage, promoting sexual health and self-care within the community.</p>
+                                    <a href="https://loveyourself.ph/" target="_blank" class="resource-link">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                                <div class="org-item">
+                                    <h6>UP Babaylan</h6>
+                                    <p><strong>Focus:</strong> The oldest and one of the most respected university-based LGBTQIA+ organizations in the country, often leading youth-focused advocacy, education, and campus policy changes.</p>
+                                    <a href="https://www.facebook.com/UPBabaylan/" target="_blank" class="resource-link">Visit Facebook Page <i class="fas fa-external-link-alt"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+            </div>
+        </section>
+
+        <!-- Assessment Section -->
+        <section id="assessment" class="section">
+            <div class="assessment-content">
+                <h2><i class="fas fa-clipboard-check"></i> Self-Assessment Tools</h2>
+                <p class="section-intro">Take our guided assessments to better understand yourself, your identity, and your emotional well-being. How can self-awareness lead to personal growth and advocacy?</p>
+
+                <div class="assessment-grid">
+                    <div class="assessment-card" onclick="startAssessment('mood')">
+                        <div class="assessment-icon">😊</div>
+                        <h3>Mood Assessment</h3>
+                        <p>Evaluate your current emotional state and identify patterns in your mood.</p>
+                        <button class="btn-primary">Start Assessment</button>
+                    </div>
+
+                    <div class="assessment-card" onclick="startAssessment('identity')">
+                        <div class="assessment-icon">🌈</div>
+                        <h3>Identity Exploration</h3>
+                        <p>Explore your understanding of gender identity and sexual orientation.</p>
+                        <button class="btn-primary">Start Assessment</button>
+                    </div>
+
+                    <div class="assessment-card" onclick="startAssessment('mental')">
+                        <div class="assessment-icon">🧠</div>
+                        <h3>Mental Wellbeing Check</h3>
+                        <p>Assess your mental health and identify areas for improvement.</p>
+                        <button class="btn-primary">Start Assessment</button>
+                    </div>
+
+                    <div class="assessment-card" onclick="startAssessment('support')">
+                        <div class="assessment-icon">🤝</div>
+                        <h3>Support System Assessment</h3>
+                        <p>Evaluate your support network and identify ways to build stronger connections.</p>
+                        <button class="btn-primary">Start Assessment</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment Quiz Section -->
+        <section id="assessment-quiz" class="section" style="display: none;">
+            <div class="assessment-quiz-content">
+                <div class="quiz-header">
+                    <button class="btn-secondary back-btn" onclick="backToDashboard()">
+                        <i class="fas fa-arrow-left"></i> Back to Assessments
+                    </button>
+                    <div class="quiz-progress" id="quiz-progress">Question 1 of 8</div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="question-card" id="question-card">
+                        <h3 id="question-text">Loading question...</h3>
+                        <div class="answer-options" id="answer-options">
+                            <!-- Options will be dynamically generated -->
+                        </div>
+                    </div>
+
+                    <div class="quiz-navigation">
+                        <button class="btn-secondary" id="prev-btn" onclick="previousQuestion()" style="display: none;">Previous</button>
+                        <button class="btn-primary" id="next-btn" onclick="nextQuestion()">Next</button>
+                        <button class="btn-primary" id="submit-btn" onclick="submitAssessment()" style="display: none;">Submit Assessment</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment Results Section -->
+        <section id="assessment-results" class="section" style="display: none;">
+            <div class="assessment-results-content">
+                <div class="results-header">
+                    <button class="btn-secondary back-btn" onclick="backToDashboard()">
+                        <i class="fas fa-arrow-left"></i> Back to Assessments
+                    </button>
+                    <div class="quiz-progress">Assessment Complete</div>
+                </div>
+
+                <div class="results-container">
+                    <div class="results-summary">
+                        <h3 id="results-title">Your Assessment Results</h3>
+                        <div class="results-score">
+                            <div class="score-circle">
+                                <span id="score-percentage">85%</span>
+                            </div>
+                            <div class="score-description" id="score-description">Great progress! You're on the right path.</div>
+                        </div>
+                    </div>
+
+                    <div class="results-insights">
+                        <h4>Personalized Insights</h4>
+                        <div id="results-insights">
+                            <!-- Insights will be dynamically generated -->
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn-primary" onclick="retakeAssessment()">Retake Assessment</button>
+                        <button class="btn-secondary" onclick="switchSection('journal')">Write in Journal</button>
+                        <button class="btn-secondary" onclick="switchSection('resources')">Explore Resources</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Tooltip -->
+    <div id="cursorTooltip"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
